@@ -1,0 +1,3518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00a859" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Marketify" />
+  <meta name="description" content="Marketify — Buy & Sell Anything. Phones, Fashion, Electronics, Food, Cars, Services & more." />
+  <title>Marketify — Online Marketplace</title>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    :root {
+      --primary: #00a859;
+      --primary-dark: #008746;
+      --primary-light: #e6f7ef;
+      --primary-soft: #f0fbf5;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #1c242b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --gold-light: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Header & Navbar */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 3px 10px rgba(0, 168, 89, 0.28);
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--primary-dark);
+    }
+
+    .nav-search {
+      flex: 1;
+      max-width: 440px;
+      min-width: 210px;
+      display: flex;
+      position: relative;
+    }
+
+    .nav-search input {
+      width: 100%;
+      padding: 10px 44px 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f9fafb;
+    }
+
+    .nav-search input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .nav-search button {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      bottom: 4px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-search button:hover {
+      background: var(--primary-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wallet-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #b7ebcf;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .wallet-pill:hover {
+      background: #d3f3e2;
+    }
+
+    .wallet-plus {
+      background: var(--primary);
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .admin-pill {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid #fcd34d;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-btn-primary:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .nav-btn-admin {
+      background: #fffbeb;
+      color: var(--gold-dark);
+      border-color: #fcd34d;
+    }
+
+    .nav-btn-admin:hover, .nav-btn-admin.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .install-btn {
+      background: #ecfdf5;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+
+    .install-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .nav-btn.active .badge {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 5px 9px;
+      background: #f1f5f9;
+      border-radius: var(--radius-sm);
+    }
+
+    .role-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      flex: 1;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #008746 0%, #00a859 60%, #10b981 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(0, 168, 89, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      opacity: 0.94;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-cta-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .hero-cta-ghost:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Categories Bar */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .categories-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+      scrollbar-width: thin;
+    }
+
+    .categories-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .categories-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
+
+    .cat-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(0, 168, 89, 0.25);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card.featured-card {
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.14);
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .product-card.featured-card:hover {
+      border-color: var(--gold);
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f8fafc;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+    }
+
+    .stock-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(28, 36, 43, 0.8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .stock-badge.out {
+      background: var(--danger);
+    }
+
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+
+    .product-title:hover {
+      color: var(--primary-dark);
+    }
+
+    .product-seller {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 1px solid #fcd34d;
+    }
+
+    .btn-gold:hover {
+      background: #fde68a;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 54px 20px;
+      text-align: center;
+      max-width: 620px;
+      margin: 24px auto;
+    }
+
+    .empty-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 28px;
+    }
+
+    .empty-state h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Cards & Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Cart Layout */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-img {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .qty-control button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .qty-control button:hover:not(:disabled) {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .qty-control span {
+      min-width: 34px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .summary-total {
+      border-top: 1.5px solid var(--border);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    /* Seller & Admin Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.admin-highlight {
+      background: linear-gradient(135deg, #008746, #00a859);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .stat-card.admin-highlight .stat-label {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .stat-card.admin-highlight .stat-value {
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-dark);
+      border-bottom-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+
+    /* Order Card */
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .status-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .featured-pill {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal.modal-lg {
+      max-width: 720px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* Password field with Eye Toggle */
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-control {
+      padding-right: 42px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .password-toggle:hover {
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* File Upload Dropzone */
+    .upload-box {
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius-sm);
+      padding: 18px 14px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: block;
+    }
+
+    .upload-box:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-preview {
+      margin-top: 10px;
+      position: relative;
+      display: none;
+    }
+
+    .upload-preview img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .upload-status {
+      font-size: 12px;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .role-option {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .role-option input {
+      display: none;
+    }
+
+    .role-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .role-option strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .role-option span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .detail-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    /* Install instructions list */
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #1c242b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border-left: 4px solid var(--primary);
+      animation: slideIn 0.25s ease;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(30px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 820px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        gap: 10px;
+      }
+      .nav-search {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .product-body {
+        padding: 10px;
+      }
+      .product-price {
+        font-size: 16px;
+      }
+      .cart-item {
+        grid-template-columns: 64px 1fr;
+      }
+      .cart-item-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 20px 18px;
+      }
+      .hero h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand" onclick="navigate('home')">
+        <div class="brand-logo">M</div>
+        <span class="brand-name">Marketify</span>
+      </div>
+
+      <form class="nav-search" onsubmit="handleSearch(event)">
+        <input type="text" id="searchInput" placeholder="Search phones, fashion, food, cars, services..." oninput="handleSearchInput()" />
+        <button type="submit" aria-label="Search">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="hero">
+        <div>
+          <h1>Buy &amp; Sell Anything on Marketify</h1>
+          <p>Phones, Fashion, Electronics, Food, Cars, Services and more — a fast, modern Nigerian marketplace built for real buyers and sellers.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-cta" id="heroActionBtn" onclick="handleHeroCta()">Become a Seller</button>
+          <button class="hero-cta-ghost" id="heroInstallBtn" onclick="handleInstallClick()">📲 Install App</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <span id="productCountLabel" style="font-size:13px; color:var(--text-muted); font-weight:600;"></span>
+      </div>
+
+      <div class="categories-scroll" id="categoriesBar"></div>
+
+      <div id="productsContainer"></div>
+    </section>
+
+    <!-- CART VIEW -->
+    <section id="view-cart" class="hidden">
+      <div class="section-header">
+        <h2 class="section-title">Shopping Cart</h2>
+        <button class="btn btn-outline btn-sm" onclick="navigate('home')">Continue Shopping</button>
+      </div>
+      <div id="cartContainer"></div>
+    </section>
+
+    <!-- BUYER ORDERS VIEW -->
+    <section id="view-orders" class="hidden">
+      <div class="section-header">
+        <h2 class="section-title">My Orders</h2>
+        <button class="btn btn-outline btn-sm" onclick="navigate('home')">Browse Products</button>
+      </div>
+      <div id="ordersContainer"></div>
+    </section>
+
+    <!-- SELLER DASHBOARD VIEW -->
+    <section id="view-seller" class="hidden">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Seller Dashboard</h2>
+          <p style="font-size:13px; color:var(--text-muted);">Manage inventory, feature products for 7 days (₦500), inspect buyer carts, and track sales earnings (95% payout).</p>
+        </div>
+        <button class="btn btn-primary" onclick="openProductFormModal()">+ Add Product</button>
+      </div>
+
+      <div class="stats-grid" id="sellerStats"></div>
+
+      <div class="panel">
+        <div class="tabs" id="sellerTabs">
+          <button class="tab-btn active" data-tab="products" onclick="switchSellerTab('products')">My Products</button>
+          <button class="tab-btn" data-tab="orders" onclick="switchSellerTab('orders')">Orders Received</button>
+          <button class="tab-btn" data-tab="carts" onclick="switchSellerTab('carts')">In Buyer Carts <span class="badge" id="inCartsBadge">0</span></button>
+        </div>
+        <div id="sellerTabContent"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD VIEW (OWNER ONLY: Cush Luxury wears) -->
+    <section id="view-admin" class="hidden">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Admin Dashboard &mdash; Owner Overview</h2>
+          <p style="font-size:13px; color:var(--text-muted);">Exclusive to <strong>Cush Luxury wears</strong>. Track 5% platform commissions, orders, sellers, and buyers.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="navigate('home')">Back to Store</button>
+      </div>
+
+      <div class="stats-grid" id="adminStats"></div>
+
+      <div class="panel">
+        <div class="tabs" id="adminTabs">
+          <button class="tab-btn active" data-tab="commissions" onclick="switchAdminTab('commissions')">Commission &amp; Orders</button>
+          <button class="tab-btn" data-tab="users" onclick="switchAdminTab('users')">Sellers &amp; Buyers</button>
+        </div>
+        <div id="adminTabContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Marketify</strong> &mdash; Fresh Nigerian Marketplace &bull; Saved locally in your browser &bull;
+    <a href="#" onclick="event.preventDefault(); handleInstallClick();" style="color:var(--primary-dark); font-weight:700; text-decoration:none;">Add to Home Screen</a>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="authModalTitle">Welcome to Marketify</h3>
+        <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      </div>
+
+      <div class="tabs" style="margin-bottom:16px;">
+        <button class="tab-btn active" id="tabLoginBtn" onclick="switchAuthMode('login')">Login</button>
+        <button class="tab-btn" id="tabSignupBtn" onclick="switchAuthMode('signup')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Show password" title="Show / Hide Password"></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Login</button>
+        <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-top:12px;">
+          New here? <a href="#" onclick="event.preventDefault(); switchAuthMode('signup')" style="color:var(--primary-dark); font-weight:700;">Create a real account</a>
+        </p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="hidden" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label>Choose Account Type</label>
+          <div class="role-selector">
+            <label class="role-option selected" id="roleOptBuyer" onclick="selectRole('buyer')">
+              <input type="radio" name="signupRole" value="buyer" checked />
+              <strong>Buyer</strong>
+              <span>Browse, cart &amp; buy items</span>
+            </label>
+            <label class="role-option" id="roleOptSeller" onclick="selectRole('seller')">
+              <input type="radio" name="signupRole" value="seller" />
+              <strong>Seller</strong>
+              <span>List products &amp; earn ₦</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupName">Full Name / Store Name</label>
+          <input type="text" id="signupName" class="form-control" placeholder="e.g. Chidi Okafor or Glow Store" required />
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Password (min 4 characters)</label>
+          <div class="password-wrap">
+            <input type="password" id="signupPassword" class="form-control" minlength="4" placeholder="Create password" required />
+            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupPassword', this)" aria-label="Show password" title="Show / Hide Password"></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" id="signupConfirmPassword" class="form-control" minlength="4" placeholder="Re-enter password" required />
+            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupConfirmPassword', this)" aria-label="Show confirm password" title="Show / Hide Password"></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRODUCT FORM MODAL (ADD / EDIT WITH FILE UPLOAD ONLY) -->
+  <div class="modal-backdrop" id="productFormModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="productFormTitle">Add New Product</h3>
+        <button class="modal-close" onclick="closeModal('productFormModal')">&times;</button>
+      </div>
+      <form id="productForm" onsubmit="handleSaveProduct(event)">
+        <input type="hidden" id="editProductId" />
+        <div class="form-group">
+          <label for="prodName">Product Name</label>
+          <input type="text" id="prodName" class="form-control" placeholder="e.g. iPhone 15 Pro Max 256GB" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodPrice">Price (₦)</label>
+            <input type="number" id="prodPrice" class="form-control" min="1" step="1" placeholder="e.g. 15000" required />
+          </div>
+          <div class="form-group">
+            <label for="prodStock">Stock Quantity</label>
+            <input type="number" id="prodStock" class="form-control" min="0" step="1" placeholder="e.g. 10" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prodCategory">Category</label>
+          <select id="prodCategory" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>Upload Product Photo (from Phone / Gallery)</label>
+          <label class="upload-box" for="prodPhotoFile">
+            <input type="file" id="prodPhotoFile" accept="image/*" onchange="handlePhotoSelected(event)" />
+            <div style="font-size:24px; margin-bottom:4px;">📷</div>
+            <div style="font-weight:700; font-size:14px; color:var(--primary-dark);" id="uploadPromptText">Tap to choose photo from gallery or camera</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Saved directly on device as base64 image</div>
+          </label>
+          <div class="upload-preview" id="photoPreviewWrap">
+            <img id="photoPreviewImg" alt="Selected product preview" />
+            <div class="upload-status" id="photoStatusText">Photo ready</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prodDesc">Description</label>
+          <textarea id="prodDesc" class="form-control" rows="3" placeholder="Describe condition, size, delivery info, etc." required></textarea>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('productFormModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveProductBtn">Publish Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="productDetailModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Product Details</h3>
+        <button class="modal-close" onclick="closeModal('productDetailModal')">&times;</button>
+      </div>
+      <div id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- WALLET TOP-UP MODAL -->
+  <div class="modal-backdrop" id="walletModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">My Wallet</h3>
+        <button class="modal-close" onclick="closeModal('walletModal')">&times;</button>
+      </div>
+      <div style="background:var(--primary-soft); border:1px solid #b7ebcf; border-radius:var(--radius-sm); padding:16px; margin-bottom:16px; text-align:center;">
+        <div style="font-size:12px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Available Balance</div>
+        <div id="walletModalBalance" style="font-size:28px; font-weight:800; color:var(--primary-dark); margin-top:4px;">₦0</div>
+      </div>
+      <form onsubmit="handleTopUpWallet(event)">
+        <div class="form-group">
+          <label for="topUpAmount">Fund Wallet Amount (₦)</label>
+          <input type="number" id="topUpAmount" class="form-control" min="100" step="100" placeholder="Enter amount e.g. 5000" required />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="setTopUp(500)">+ ₦500</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setTopUp(5000)">+ ₦5,000</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setTopUp(20000)">+ ₦20,000</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setTopUp(100000)">+ ₦100,000</button>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Add Funds to Wallet</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL / ADD TO HOME SCREEN MODAL -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Install Marketify App</h3>
+        <button class="modal-close" onclick="closeModal('installModal')">&times;</button>
+      </div>
+      <div id="installModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // ==========================================
+    // PAYSTACK & PLATFORM CONFIG
+    // ==========================================
+    const paystackPublicKey = "pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a";
+    const OWNER_ACCOUNT_NAME = "Cush Luxury wears";
+    const COMMISSION_RATE = 0.05; // 5% to Admin Wallet, 95% to Seller Wallet
+    const FEATURED_FEE = 500;     // ₦500 for 7 days
+    const FEATURED_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+
+    // ==========================================
+    // PASSWORD EYE ICON HELPERS
+    // ==========================================
+    const EYE_OPEN_SVG = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+    const EYE_OFF_SVG = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+
+    function initPasswordToggles() {
+      document.querySelectorAll(".password-toggle").forEach(btn => {
+        btn.innerHTML = EYE_OPEN_SVG;
+      });
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    }
+
+    function resetPasswordFields() {
+      ["loginPassword", "signupPassword", "signupConfirmPassword"].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+          input.type = "password";
+          const btn = input.parentElement.querySelector(".password-toggle");
+          if (btn) {
+            btn.innerHTML = EYE_OPEN_SVG;
+            btn.setAttribute("aria-label", "Show password");
+          }
+        }
+      });
+    }
+
+    // ==========================================
+    // PWA SETUP: ICON, MANIFEST & SERVICE WORKER
+    // ==========================================
+    let deferredInstallPrompt = null;
+
+    function generateAppIconDataUrl(size) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      const r = size * 0.22;
+      ctx.fillStyle = "#00a859";
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "rgba(255,255,255,0.18)");
+      grad.addColorStop(1, "rgba(0,0,0,0.12)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${Math.round(size * 0.56)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("M", size / 2, size / 2 + size * 0.03);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function initPWA() {
+      try {
+        const icon192 = generateAppIconDataUrl(192);
+        const icon512 = generateAppIconDataUrl(512);
+
+        const favicon = document.createElement("link");
+        favicon.rel = "icon";
+        favicon.type = "image/png";
+        favicon.href = icon192;
+        document.head.appendChild(favicon);
+
+        const appleIcon = document.createElement("link");
+        appleIcon.rel = "apple-touch-icon";
+        appleIcon.href = icon192;
+        document.head.appendChild(appleIcon);
+
+        const manifest = {
+          name: "Marketify",
+          short_name: "Marketify",
+          description: "Marketify online store — Buy & sell anything.",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#ffffff",
+          theme_color: "#00a859",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+
+        const CACHE_NAME = "marketify-pwa-v1";
+        if ("caches" in window && window.location.protocol.startsWith("http")) {
+          caches.open(CACHE_NAME).then(cache => {
+            cache.add(window.location.href).catch(() => {});
+          }).catch(() => {});
+        }
+
+        if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+          const swCode = `
+            const CACHE_NAME = 'marketify-pwa-v1';
+            self.addEventListener('install', (e) => {
+              e.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
+              );
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                caches.match(e.request).then((cached) => {
+                  return cached || fetch(e.request).then((res) => {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
+                    return res;
+                  }).catch(() => cached);
+                })
+              );
+            });
+          `;
+          fetch("./sw.js", { method: "HEAD" })
+            .then(res => {
+              if (res.ok) {
+                return navigator.serviceWorker.register("./sw.js");
+              }
+              return null;
+            })
+            .catch(() => {
+              void swCode;
+            });
+        }
+      } catch (err) {
+        // Non-fatal in restricted environments
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      renderNavbar();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      showToast("Marketify installed to your home screen!");
+      renderNavbar();
+    });
+
+    function isIosDevice() {
+      const ua = navigator.userAgent || "";
+      return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    async function handleInstallClick() {
+      if (isStandaloneMode()) {
+        showToast("Marketify is already installed on your device!");
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("Installing Marketify...");
+        }
+        deferredInstallPrompt = null;
+        renderNavbar();
+        return;
+      }
+
+      const body = document.getElementById("installModalBody");
+      if (isIosDevice()) {
+        body.innerHTML = `
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
+            Install <strong>Marketify</strong> on your iPhone or iPad for instant home screen access:
+          </p>
+          <div class="install-steps">
+            <div class="install-step">
+              <div class="step-num">1</div>
+              <div>Tap the <strong>Share</strong> button (square with an up arrow <strong>⎙</strong>) in Safari.</div>
+            </div>
+            <div class="install-step">
+              <div class="step-num">2</div>
+              <div>Scroll down and tap <strong>Add to Home Screen</strong>.</div>
+            </div>
+            <div class="install-step">
+              <div class="step-num">3</div>
+              <div>Tap <strong>Add</strong> at the top right to save Marketify.</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="closeModal('installModal')">Got It</button>
+        `;
+      } else {
+        body.innerHTML = `
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
+            Add <strong>Marketify</strong> to your home screen for a fast, app-like experience:
+          </p>
+          <div class="install-steps">
+            <div class="install-step">
+              <div class="step-num">📱</div>
+              <div><strong>Android (Chrome):</strong> Tap the browser menu (<strong>&#8942;</strong>) at the top right and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</div>
+            </div>
+            <div class="install-step">
+              <div class="step-num">🍎</div>
+              <div><strong>iPhone (Safari):</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</div>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+            Note: Automatic one-tap install prompts work when Marketify is opened over HTTPS or localhost in Chrome/Edge on Android.
+          </p>
+          <button class="btn btn-primary" style="width:100%;" onclick="closeModal('installModal')">Close</button>
+        `;
+      }
+      openModal("installModal");
+    }
+
+    // ==========================================
+    // CONSTANTS & STORAGE KEYS
+    // ==========================================
+    const CATEGORIES = [
+      { name: "All", icon: "🛍️" },
+      { name: "Phones", icon: "📱" },
+      { name: "Fashion", icon: "👗" },
+      { name: "Electronics", icon: "💻" },
+      { name: "Food", icon: "🍔" },
+      { name: "Beauty", icon: "💄" },
+      { name: "Home", icon: "🏠" },
+      { name: "Sports", icon: "⚽" },
+      { name: "Books", icon: "📚" },
+      { name: "Baby", icon: "🍼" },
+      { name: "Cars", icon: "🚗" },
+      { name: "Services", icon: "🛠️" },
+      { name: "Others", icon: "📦" }
+    ];
+
+    const KEYS = {
+      USERS: "marketify_users",
+      CURRENT_USER: "marketify_current_user",
+      PRODUCTS: "marketify_products",
+      CARTS: "marketify_carts",
+      ORDERS: "marketify_orders",
+      ADMIN_WALLET: "marketify_admin_wallet"
+    };
+
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="#f1f5f9"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="18" font-weight="bold">No Photo</text>
+        <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13">Marketify</text>
+      </svg>`
+    );
+
+    // ==========================================
+    // APP STATE
+    // ==========================================
+    let state = {
+      view: "home",
+      selectedCategory: "All",
+      searchQuery: "",
+      sellerTab: "products",
+      adminTab: "commissions",
+      authMode: "login",
+      pendingPhotoBase64: ""
+    };
+
+    // ==========================================
+    // STORAGE HELPERS
+    // ==========================================
+    function readStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStore(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        showToast("Device storage is full. Try deleting old products or uploading a smaller photo.", true);
+        return false;
+      }
+    }
+
+    function getUsers() {
+      return readStore(KEYS.USERS, []);
+    }
+
+    function getCurrentUserId() {
+      return localStorage.getItem(KEYS.CURRENT_USER);
+    }
+
+    function getCurrentUser() {
+      const id = getCurrentUserId();
+      if (!id) return null;
+      return getUsers().find(u => u.id === id) || null;
+    }
+
+    function isOwnerAccount(user) {
+      return Boolean(user && user.name && user.name.trim().toLowerCase() === OWNER_ACCOUNT_NAME.toLowerCase());
+    }
+
+    function getAdminWallet() {
+      const val = Number(readStore(KEYS.ADMIN_WALLET, 0));
+      return Number.isFinite(val) ? val : 0;
+    }
+
+    function saveAdminWallet(amount) {
+      return writeStore(KEYS.ADMIN_WALLET, Math.round(Number(amount) * 100) / 100);
+    }
+
+    function getProducts() {
+      return readStore(KEYS.PRODUCTS, []);
+    }
+
+    function getCartsMap() {
+      return readStore(KEYS.CARTS, {});
+    }
+
+    function getOrders() {
+      return readStore(KEYS.ORDERS, []);
+    }
+
+    function activeCartOwnerKey() {
+      const user = getCurrentUser();
+      return user ? user.id : "guest";
+    }
+
+    function getActiveCart() {
+      const carts = getCartsMap();
+      return carts[activeCartOwnerKey()] || [];
+    }
+
+    function saveActiveCart(items) {
+      const carts = getCartsMap();
+      carts[activeCartOwnerKey()] = items;
+      writeStore(KEYS.CARTS, carts);
+    }
+
+    // ==========================================
+    // UTILITIES
+    // ==========================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatNaira(amount) {
+      const num = Number(amount) || 0;
+      return "₦" + num.toLocaleString("en-NG", { maximumFractionDigits: 2 });
+    }
+
+    function uid(prefix = "id") {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleString("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    function isProductFeatured(product) {
+      if (!product || !product.featuredUntil) return false;
+      return new Date(product.featuredUntil).getTime() > Date.now();
+    }
+
+    function getFeaturedTimeLeft(product) {
+      if (!isProductFeatured(product)) return "";
+      const diffMs = new Date(product.featuredUntil).getTime() - Date.now();
+      const days = Math.floor(diffMs / (24 * 60 * 60 * 1000));
+      const hours = Math.floor((diffMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+      if (days > 0) return `${days}d ${hours}h left`;
+      const mins = Math.max(1, Math.floor((diffMs % (60 * 60 * 1000)) / (60 * 1000)));
+      return hours > 0 ? `${hours}h left` : `${mins}m left`;
+    }
+
+    function showToast(msg, isError = false) {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast" + (isError ? " error" : "");
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3400);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    // ==========================================
+    // NAVIGATION & RENDER CONTROLLER
+    // ==========================================
+    function navigate(viewName) {
+      const user = getCurrentUser();
+      if (viewName === "orders" && (!user || user.role !== "buyer")) {
+        if (!user) {
+          openAuthModal("login");
+          showToast("Please login as a Buyer to view your orders.", true);
+        } else {
+          showToast("Only Buyer accounts have My Orders.", true);
+        }
+        return;
+      }
+      if (viewName === "seller" && (!user || user.role !== "seller")) {
+        if (!user) {
+          openAuthModal("signup", "seller");
+          showToast("Create or login to a Seller account to access Seller Dashboard.", true);
+        } else {
+          showToast("Switch to a Seller account to access Seller Dashboard.", true);
+        }
+        return;
+      }
+      if (viewName === "admin" && !isOwnerAccount(user)) {
+        showToast("Admin Dashboard is restricted to Cush Luxury wears.", true);
+        return;
+      }
+
+      state.view = viewName;
+      ["home", "cart", "orders", "seller", "admin"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== viewName);
+      });
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAll() {
+      renderNavbar();
+      renderHeroCta();
+      if (state.view === "home") {
+        renderCategories();
+        renderProducts();
+      } else if (state.view === "cart") {
+        renderCart();
+      } else if (state.view === "orders") {
+        renderBuyerOrders();
+      } else if (state.view === "seller") {
+        renderSellerDashboard();
+      } else if (state.view === "admin") {
+        renderAdminDashboard();
+      }
+    }
+
+    // ==========================================
+    // NAVBAR & WALLET
+    // ==========================================
+    function renderNavbar() {
+      const nav = document.getElementById("navActions");
+      const user = getCurrentUser();
+      const cart = getActiveCart();
+      const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      let html = "";
+
+      const walletBal = user ? user.wallet : 0;
+      html += `
+        <button class="wallet-pill" onclick="handleWalletClick()" title="Wallet Balance">
+          <span>Wallet: ${formatNaira(walletBal)}</span>
+          <span class="wallet-plus">+</span>
+        </button>
+      `;
+
+      if (isOwnerAccount(user)) {
+        html += `
+          <button class="admin-pill" onclick="navigate('admin')" title="Owner Commission Wallet">
+            👑 Admin: ${formatNaira(getAdminWallet())}
+          </button>
+        `;
+      }
+
+      if (!isStandaloneMode()) {
+        html += `
+          <button class="nav-btn install-btn" onclick="handleInstallClick()">
+            📲 Install App
+          </button>
+        `;
+      }
+
+      html += `
+        <button class="nav-btn ${state.view === "cart" ? "active" : ""}" onclick="navigate('cart')">
+          🛒 Cart <span class="badge">${cartCount}</span>
+        </button>
+      `;
+
+      if (user) {
+        if (user.role === "buyer") {
+          html += `
+            <button class="nav-btn ${state.view === "orders" ? "active" : ""}" onclick="navigate('orders')">
+              📦 My Orders
+            </button>
+          `;
+        } else if (user.role === "seller") {
+          html += `
+            <button class="nav-btn ${state.view === "seller" ? "active" : ""}" onclick="navigate('seller')">
+              🏪 Seller Dashboard
+            </button>
+          `;
+        }
+
+        if (isOwnerAccount(user)) {
+          html += `
+            <button class="nav-btn nav-btn-admin ${state.view === "admin" ? "active" : ""}" onclick="navigate('admin')">
+              👑 Admin Dashboard
+            </button>
+          `;
+        }
+
+        html += `
+          <div class="user-chip">
+            <span>${escapeHtml(user.name)}</span>
+            <span class="role-tag">${escapeHtml(isOwnerAccount(user) ? "Owner" : user.role)}</span>
+          </div>
+          <button class="nav-btn" onclick="handleLogout()">Logout</button>
+        `;
+      } else {
+        html += `
+          <button class="nav-btn" onclick="openAuthModal('login')">Login</button>
+          <button class="nav-btn nav-btn-primary" onclick="openAuthModal('signup')">Sign Up</button>
+        `;
+      }
+
+      nav.innerHTML = html;
+    }
+
+    function renderHeroCta() {
+      const btn = document.getElementById("heroActionBtn");
+      const user = getCurrentUser();
+      if (user && user.role === "seller") {
+        btn.textContent = "+ Add a Product";
+      } else if (user && user.role === "buyer") {
+        btn.textContent = "Explore Products";
+      } else {
+        btn.textContent = "Become a Seller";
+      }
+
+      const heroInstall = document.getElementById("heroInstallBtn");
+      if (heroInstall) {
+        heroInstall.classList.toggle("hidden", isStandaloneMode());
+      }
+    }
+
+    function handleHeroCta() {
+      const user = getCurrentUser();
+      if (user && user.role === "seller") {
+        navigate("seller");
+        openProductFormModal();
+      } else if (user && user.role === "buyer") {
+        document.getElementById("categoriesBar").scrollIntoView({ behavior: "smooth" });
+      } else {
+        openAuthModal("signup", "seller");
+      }
+    }
+
+    function handleWalletClick() {
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal("login");
+        showToast("Please login or create an account to use your Wallet.");
+        return;
+      }
+      document.getElementById("walletModalBalance").textContent = formatNaira(user.wallet);
+      document.getElementById("topUpAmount").value = "";
+      openModal("walletModal");
+    }
+
+    function setTopUp(val) {
+      document.getElementById("topUpAmount").value = val;
+    }
+
+    function handleTopUpWallet(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById("topUpAmount").value);
+      if (!amount || amount < 100) {
+        showToast("Minimum top-up amount is ₦100.", true);
+        return;
+      }
+      const user = getCurrentUser();
+      if (!user) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === user.id);
+      if (idx !== -1) {
+        users[idx].wallet = (Number(users[idx].wallet) || 0) + amount;
+        if (writeStore(KEYS.USERS, users)) {
+          closeModal("walletModal");
+          showToast(`${formatNaira(amount)} added to your wallet!`);
+          renderAll();
+        }
+      }
+    }
+
+    // ==========================================
+    // AUTHENTICATION (NO DEMO ACCOUNTS)
+    // ==========================================
+    function openAuthModal(mode = "login", preferredRole = "buyer") {
+      resetPasswordFields();
+      switchAuthMode(mode);
+      if (mode === "signup") {
+        selectRole(preferredRole);
+      }
+      openModal("authModal");
+    }
+
+    function switchAuthMode(mode) {
+      state.authMode = mode;
+      const isLogin = mode === "login";
+      document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
+      document.getElementById("tabSignupBtn").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("signupForm").classList.toggle("hidden", isLogin);
+      document.getElementById("authModalTitle").textContent = isLogin ? "Login to Marketify" : "Create Your Account";
+      resetPasswordFields();
+    }
+
+    function selectRole(role) {
+      document.getElementById("roleOptBuyer").classList.toggle("selected", role === "buyer");
+      document.getElementById("roleOptSeller").classList.toggle("selected", role === "seller");
+      document.querySelector(`input[name="signupRole"][value="${role}"]`).checked = true;
+    }
+
+    function mergeGuestCartIntoUser(userId) {
+      const carts = getCartsMap();
+      const guestCart = carts["guest"] || [];
+      if (guestCart.length === 0) return;
+
+      const userCart = carts[userId] || [];
+      const products = getProducts();
+
+      guestCart.forEach(gItem => {
+        const prod = products.find(p => p.id === gItem.productId);
+        if (!prod || prod.sellerId === userId) return;
+
+        const existing = userCart.find(uItem => uItem.productId === gItem.productId);
+        if (existing) {
+          existing.qty = Math.min(prod.stock, existing.qty + gItem.qty);
+        } else {
+          userCart.push({
+            productId: gItem.productId,
+            qty: Math.min(prod.stock, gItem.qty),
+            addedAt: gItem.addedAt || new Date().toISOString()
+          });
+        }
+      });
+
+      carts[userId] = userCart;
+      delete carts["guest"];
+      writeStore(KEYS.CARTS, carts);
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signupPassword").value;
+      const confirmPassword = document.getElementById("signupConfirmPassword").value;
+      const role = document.querySelector('input[name="signupRole"]:checked').value;
+
+      if (!name || !email || password.length < 4) {
+        showToast("Please fill in all fields correctly.", true);
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showToast("Passwords do not match. Please check and try again.", true);
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.email === email)) {
+        showToast("An account with this email already exists. Please login.", true);
+        return;
+      }
+
+      const newUser = {
+        id: uid("usr"),
+        name,
+        email,
+        password,
+        role,
+        wallet: 0,
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      if (!writeStore(KEYS.USERS, users)) return;
+      localStorage.setItem(KEYS.CURRENT_USER, newUser.id);
+      mergeGuestCartIntoUser(newUser.id);
+
+      document.getElementById("signupForm").reset();
+      resetPasswordFields();
+      closeModal("authModal");
+      showToast(`Welcome, ${newUser.name}! Account created.`);
+
+      if (isOwnerAccount(newUser)) {
+        navigate("admin");
+      } else if (newUser.role === "seller") {
+        navigate("seller");
+      } else {
+        renderAll();
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const users = getUsers();
+      const user = users.find(u => u.email === email && u.password === password);
+      if (!user) {
+        showToast("Invalid email or password.", true);
+        return;
+      }
+
+      localStorage.setItem(KEYS.CURRENT_USER, user.id);
+      mergeGuestCartIntoUser(user.id);
+
+      document.getElementById("loginForm").reset();
+      resetPasswordFields();
+      closeModal("authModal");
+      showToast(`Welcome back, ${user.name}!`);
+
+      if (isOwnerAccount(user) && state.view !== "cart") {
+        navigate("admin");
+      } else if (user.role === "seller" && state.view !== "cart") {
+        navigate("seller");
+      } else {
+        renderAll();
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(KEYS.CURRENT_USER);
+      state.view = "home";
+      showToast("You have logged out.");
+      navigate("home");
+    }
+
+    // ==========================================
+    // HOME: CATEGORIES, SEARCH & PRODUCT GRID
+    // ==========================================
+    function renderCategories() {
+      const bar = document.getElementById("categoriesBar");
+      bar.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-btn ${state.selectedCategory === cat.name ? "active" : ""}" onclick="selectCategory('${cat.name}')">
+          <span>${cat.icon}</span>
+          <span>${cat.name}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(catName) {
+      state.selectedCategory = catName;
+      renderCategories();
+      renderProducts();
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      state.searchQuery = document.getElementById("searchInput").value.trim();
+      if (state.view !== "home") {
+        navigate("home");
+      } else {
+        renderProducts();
+      }
+    }
+
+    function handleSearchInput() {
+      state.searchQuery = document.getElementById("searchInput").value.trim();
+      if (state.view === "home") {
+        renderProducts();
+      }
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("productsContainer");
+      const countLabel = document.getElementById("productCountLabel");
+      const allProducts = getProducts();
+
+      if (allProducts.length === 0) {
+        countLabel.textContent = "0 products";
+        const user = getCurrentUser();
+        const actionBtn = user && user.role === "seller"
+          ? `<button class="btn btn-primary" onclick="navigate('seller'); openProductFormModal();">+ Add First Product</button>`
+          : `<button class="btn btn-primary" onclick="openAuthModal('signup', 'seller')">Sign Up as Seller &amp; Add Product</button>`;
+
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🛍️</div>
+            <h2>No products yet, be the first seller to add a product</h2>
+            <p>Marketify starts fresh with real sellers and real products. Create a Seller account to upload your first item.</p>
+            ${actionBtn}
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = allProducts
+        .filter(p => {
+          const matchCat = state.selectedCategory === "All" || p.category === state.selectedCategory;
+          const q = state.searchQuery.toLowerCase();
+          const matchQuery = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.sellerName.toLowerCase().includes(q);
+          return matchCat && matchQuery;
+        })
+        .sort((a, b) => {
+          const featDiff = Number(isProductFeatured(b)) - Number(isProductFeatured(a));
+          if (featDiff !== 0) return featDiff;
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+
+      countLabel.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"} found`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h2>No matching products found</h2>
+            <p>Try clearing your search or selecting another category.</p>
+            <button class="btn btn-outline" onclick="resetFilters()">Show All Products</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="product-grid">
+          ${filtered.map(p => {
+            const outOfStock = p.stock <= 0;
+            const featured = isProductFeatured(p);
+            const imgSrc = p.photoBase64 || FALLBACK_IMG;
+            return `
+              <article class="product-card ${featured ? "featured-card" : ""}">
+                <div class="product-img-wrap" onclick="openProductDetail('${p.id}')">
+                  <img src="${imgSrc}" alt="${escapeHtml(p.name)}" onerror="this.src='${FALLBACK_IMG}'" />
+                  <span class="cat-badge">${escapeHtml(p.category)}</span>
+                  ${featured ? `<span class="featured-badge">⭐ FEATURED</span>` : ""}
+                  <span class="stock-badge ${outOfStock ? "out" : ""}">
+                    ${outOfStock ? "Out of stock" : `${p.stock} left`}
+                  </span>
+                </div>
+                <div class="product-body">
+                  <div class="product-title" onclick="openProductDetail('${p.id}')">${escapeHtml(p.name)}</div>
+                  <div class="product-seller">Seller: <strong>${escapeHtml(p.sellerName)}</strong></div>
+                  <div class="product-price">${formatNaira(p.price)}</div>
+                  <button class="btn btn-primary" style="margin-top:8px; width:100%;" ${outOfStock ? "disabled" : ""} onclick="addToCart('${p.id}', 1)">
+                    ${outOfStock ? "Out of Stock" : "+ Add to Cart"}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function resetFilters() {
+      state.selectedCategory = "All";
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderCategories();
+      renderProducts();
+    }
+
+    function openProductDetail(productId) {
+      const p = getProducts().find(item => item.id === productId);
+      if (!p) return;
+
+      const outOfStock = p.stock <= 0;
+      const featured = isProductFeatured(p);
+      const imgSrc = p.photoBase64 || FALLBACK_IMG;
+      document.getElementById("productDetailContent").innerHTML = `
+        <div class="detail-grid">
+          <img class="detail-img" src="${imgSrc}" alt="${escapeHtml(p.name)}" onerror="this.src='${FALLBACK_IMG}'" />
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="status-pill">${escapeHtml(p.category)}</span>
+              ${featured ? `<span class="featured-pill">⭐ FEATURED</span>` : ""}
+            </div>
+            <h2 style="font-size:22px; font-weight:800; margin:10px 0 6px;">${escapeHtml(p.name)}</h2>
+            <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+              Sold by <strong>${escapeHtml(p.sellerName)}</strong> &bull;
+              <span style="color:${outOfStock ? "var(--danger)" : "var(--primary-dark)"}; font-weight:700;">
+                ${outOfStock ? "Out of Stock" : `${p.stock} in stock`}
+              </span>
+            </div>
+            <div style="font-size:26px; font-weight:800; color:var(--primary-dark); margin-bottom:14px;">
+              ${formatNaira(p.price)}
+            </div>
+            <p style="font-size:14px; color:var(--text); line-height:1.6; margin-bottom:18px; white-space:pre-line;">
+              ${escapeHtml(p.description)}
+            </p>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <input type="number" id="detailQty" class="form-control" value="1" min="1" max="${Math.max(1, p.stock)}" style="width:84px;" ${outOfStock ? "disabled" : ""} />
+              <button class="btn btn-primary" style="flex:1; padding:12px;" ${outOfStock ? "disabled" : ""} onclick="addFromDetail('${p.id}')">
+                ${outOfStock ? "Out of Stock" : "Add to Cart"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      openModal("productDetailModal");
+    }
+
+    function addFromDetail(productId) {
+      const qty = Math.max(1, parseInt(document.getElementById("detailQty").value, 10) || 1);
+      addToCart(productId, qty);
+      closeModal("productDetailModal");
+    }
+
+    // ==========================================
+    // CART & PAYSTACK CHECKOUT
+    // ==========================================
+    function addToCart(productId, qty = 1) {
+      const products = getProducts();
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      if (product.stock <= 0) {
+        showToast("Sorry, this product is out of stock.", true);
+        return;
+      }
+
+      const currentUser = getCurrentUser();
+      if (currentUser && currentUser.id === product.sellerId) {
+        showToast("You cannot add your own product to cart.", true);
+        return;
+      }
+
+      const cart = getActiveCart();
+      const existing = cart.find(c => c.productId === productId);
+
+      if (existing) {
+        const nextQty = existing.qty + qty;
+        if (nextQty > product.stock) {
+          showToast(`Only ${product.stock} unit(s) available in stock.`, true);
+          return;
+        }
+        existing.qty = nextQty;
+        existing.addedAt = new Date().toISOString();
+      } else {
+        if (qty > product.stock) {
+          showToast(`Only ${product.stock} unit(s) available in stock.`, true);
+          return;
+        }
+        cart.push({
+          productId,
+          qty,
+          addedAt: new Date().toISOString()
+        });
+      }
+
+      saveActiveCart(cart);
+      renderNavbar();
+      showToast(`Added "${product.name}" to cart.`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const products = getProducts();
+      const product = products.find(p => p.id === productId);
+      const cart = getActiveCart();
+      const idx = cart.findIndex(c => c.productId === productId);
+      if (idx === -1) return;
+
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (product && nextQty > product.stock) {
+        showToast(`Maximum available stock is ${product.stock}.`, true);
+        return;
+      } else {
+        cart[idx].qty = nextQty;
+      }
+
+      saveActiveCart(cart);
+      renderNavbar();
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      const cart = getActiveCart().filter(c => c.productId !== productId);
+      saveActiveCart(cart);
+      renderNavbar();
+      renderCart();
+      showToast("Item removed from cart.");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartContainer");
+      const cart = getActiveCart();
+      const products = getProducts();
+
+      const validItems = cart
+        .map(item => {
+          const product = products.find(p => p.id === item.productId);
+          return product ? { ...item, product } : null;
+        })
+        .filter(Boolean);
+
+      if (validItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Browse products across categories and add items you want to buy.</p>
+            <button class="btn btn-primary" onclick="navigate('home')">Start Shopping</button>
+          </div>
+        `;
+        return;
+      }
+
+      let grandTotal = 0;
+      const itemsHtml = validItems.map(({ product, qty }) => {
+        const lineTotal = product.price * qty;
+        grandTotal += lineTotal;
+        const imgSrc = product.photoBase64 || FALLBACK_IMG;
+        return `
+          <div class="cart-item">
+            <img class="cart-item-img" src="${imgSrc}" alt="${escapeHtml(product.name)}" onerror="this.src='${FALLBACK_IMG}'" />
+            <div>
+              <div style="font-weight:700; font-size:15px; cursor:pointer;" onclick="openProductDetail('${product.id}')">${escapeHtml(product.name)}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin:2px 0;">Seller: ${escapeHtml(product.sellerName)} &bull; Stock: ${product.stock}</div>
+              <div style="font-size:14px; font-weight:700; color:var(--primary-dark);">
+                ${formatNaira(product.price)} <span style="font-weight:500; color:var(--text-muted); font-size:12px;">per item</span>
+              </div>
+            </div>
+            <div class="cart-item-actions" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div class="qty-control">
+                <button onclick="updateCartQty('${product.id}', -1)" aria-label="Decrease quantity">-</button>
+                <span>${qty}</span>
+                <button onclick="updateCartQty('${product.id}', 1)" aria-label="Increase quantity">+</button>
+              </div>
+              <div style="min-width:95px; text-align:right; font-weight:800; color:var(--text);">
+                ${formatNaira(lineTotal)}
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="removeFromCart('${product.id}')">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const user = getCurrentUser();
+      const walletBal = user ? user.wallet : 0;
+
+      container.innerHTML = `
+        <div class="cart-layout">
+          <div class="panel">${itemsHtml}</div>
+          <div class="panel">
+            <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">Order Summary</h3>
+            <div class="summary-row">
+              <span>Items (${validItems.reduce((s, i) => s + i.qty, 0)})</span>
+              <span>${formatNaira(grandTotal)}</span>
+            </div>
+            <div class="summary-row">
+              <span>Your Wallet Balance</span>
+              <span style="font-weight:700; color:var(--primary-dark);">${formatNaira(walletBal)}</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Grand Total</span>
+              <span>${formatNaira(grandTotal)}</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%; padding:13px; margin-top:14px; font-size:14px;" onclick="handlePaystackCheckout()">
+              💳 Pay with Card / Transfer / Opay
+            </button>
+            <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:10px;">
+              Secured by Paystack &bull; Instant confirmation
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function finalizeOrder(user, paymentReference) {
+      const cart = getActiveCart();
+      const products = getProducts();
+      const users = getUsers();
+
+      let total = 0;
+      let totalCommission = 0;
+      const orderItems = [];
+
+      for (const item of cart) {
+        const prod = products.find(p => p.id === item.productId);
+        if (!prod || prod.stock < item.qty) {
+          showToast(`Stock changed for "${prod ? prod.name : "an item"}". Please review cart.`, true);
+          return false;
+        }
+        const subtotal = prod.price * item.qty;
+        const itemCommission = Math.round(subtotal * COMMISSION_RATE * 100) / 100;
+        const sellerShare = Math.round((subtotal - itemCommission) * 100) / 100;
+
+        total += subtotal;
+        totalCommission = Math.round((totalCommission + itemCommission) * 100) / 100;
+
+        orderItems.push({
+          productId: prod.id,
+          productName: prod.name,
+          photoBase64: prod.photoBase64,
+          price: prod.price,
+          qty: item.qty,
+          subtotal,
+          sellerId: prod.sellerId,
+          sellerName: prod.sellerName,
+          sellerShare,
+          commission: itemCommission
+        });
+      }
+
+      orderItems.forEach(item => {
+        const prodIdx = products.findIndex(p => p.id === item.productId);
+        if (prodIdx !== -1) {
+          products[prodIdx].stock -= item.qty;
+        }
+        const sellerIdx = users.findIndex(u => u.id === item.sellerId);
+        if (sellerIdx !== -1) {
+          users[sellerIdx].wallet = Math.round(((Number(users[sellerIdx].wallet) || 0) + item.sellerShare) * 100) / 100;
+        }
+      });
+
+      const nextAdminWallet = Math.round((getAdminWallet() + totalCommission) * 100) / 100;
+      saveAdminWallet(nextAdminWallet);
+
+      const newOrder = {
+        id: "ORD-" + Date.now().toString().slice(-6),
+        paymentReference,
+        buyerId: user.id,
+        buyerName: user.name,
+        buyerEmail: user.email,
+        items: orderItems,
+        total,
+        commission: totalCommission,
+        status: "Confirmed",
+        createdAt: new Date().toISOString()
+      };
+
+      const orders = getOrders();
+      orders.unshift(newOrder);
+
+      writeStore(KEYS.USERS, users);
+      writeStore(KEYS.PRODUCTS, products);
+      writeStore(KEYS.ORDERS, orders);
+      saveActiveCart([]);
+      return true;
+    }
+
+    function handlePaystackCheckout() {
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal("signup", "buyer");
+        showToast("Please create an account or login to checkout.", true);
+        return;
+      }
+
+      if (user.role !== "buyer") {
+        showToast("Please use a Buyer account to place orders.", true);
+        return;
+      }
+
+      const cart = getActiveCart();
+      const products = getProducts();
+
+      if (cart.length === 0) {
+        showToast("Your cart is empty.", true);
+        return;
+      }
+
+      let total = 0;
+      for (const item of cart) {
+        const prod = products.find(p => p.id === item.productId);
+        if (!prod) {
+          showToast("One of the products in your cart is no longer available.", true);
+          return;
+        }
+        if (prod.stock < item.qty) {
+          showToast(`Not enough stock for "${prod.name}". Only ${prod.stock} left.`, true);
+          return;
+        }
+        total += prod.price * item.qty;
+      }
+
+      if (typeof PaystackPop === "undefined") {
+        showToast("Payment failed, try again (Paystack could not load).", true);
+        return;
+      }
+
+      const reference = "MKT_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const amountInKobo = Math.round(total * 100);
+
+      try {
+        const handler = PaystackPop.setup({
+          key: paystackPublicKey,
+          email: user.email,
+          amount: amountInKobo,
+          currency: "NGN",
+          ref: reference,
+          metadata: {
+            custom_fields: [
+              {
+                display_name: "Buyer Name",
+                variable_name: "buyer_name",
+                value: user.name
+              }
+            ]
+          },
+          callback: function(response) {
+            const ref = (response && response.reference) ? response.reference : reference;
+            const ok = finalizeOrder(user, ref);
+            if (ok) {
+              showToast("Payment Successful");
+              navigate("orders");
+            }
+          },
+          onClose: function() {
+            showToast("Payment failed, try again", true);
+          }
+        });
+        handler.openIframe();
+      } catch (err) {
+        showToast("Payment failed, try again", true);
+      }
+    }
+
+    // ==========================================
+    // BUYER ORDERS
+    // ==========================================
+    function renderBuyerOrders() {
+      const container = document.getElementById("ordersContainer");
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const myOrders = getOrders().filter(o => o.buyerId === user.id);
+      if (myOrders.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h2>No orders yet</h2>
+            <p>Once you checkout items from your cart, your order history will appear here.</p>
+            <button class="btn btn-primary" onclick="navigate('home')">Browse Marketplace</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = myOrders.map(order => `
+        <div class="order-card">
+          <div class="order-head">
+            <div>
+              <strong>${escapeHtml(order.id)}</strong>
+              <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">${formatDate(order.createdAt)}</span>
+              ${order.paymentReference ? `<div style="font-size:11px; color:var(--text-muted);">Ref: ${escapeHtml(order.paymentReference)}</div>` : ""}
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="status-pill">${escapeHtml(order.status)}</span>
+              <strong style="font-size:16px; color:var(--primary-dark);">${formatNaira(order.total)}</strong>
+            </div>
+          </div>
+          <div>
+            ${order.items.map(it => {
+              const imgSrc = it.photoBase64 || FALLBACK_IMG;
+              return `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0;">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="${imgSrc}" alt="${escapeHtml(it.productName)}" onerror="this.src='${FALLBACK_IMG}'" style="width:44px; height:44px; border-radius:6px; object-fit:cover; border:1px solid var(--border);" />
+                    <div>
+                      <div style="font-weight:600; font-size:14px;">${escapeHtml(it.productName)}</div>
+                      <div style="font-size:12px; color:var(--text-muted);">Seller: ${escapeHtml(it.sellerName)} &bull; ${formatNaira(it.price)} &times; ${it.qty}</div>
+                    </div>
+                  </div>
+                  <strong style="font-size:14px;">${formatNaira(it.subtotal)}</strong>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==========================================
+    // SELLER DASHBOARD + FEATURED BOOST
+    // ==========================================
+    function getSellerCartActivity(sellerId) {
+      const carts = getCartsMap();
+      const users = getUsers();
+      const myProducts = getProducts().filter(p => p.sellerId === sellerId);
+      const myProductMap = new Map(myProducts.map(p => [p.id, p]));
+
+      const activity = [];
+      Object.entries(carts).forEach(([ownerKey, items]) => {
+        if (!Array.isArray(items) || items.length === 0) return;
+        const shopper = ownerKey === "guest"
+          ? { name: "Guest Shopper", email: "Not signed in yet" }
+          : (users.find(u => u.id === ownerKey) || { name: "Unknown User", email: "" });
+
+        items.forEach(item => {
+          const prod = myProductMap.get(item.productId);
+          if (prod) {
+            activity.push({
+              shopperName: shopper.name,
+              shopperEmail: shopper.email,
+              product: prod,
+              qty: item.qty,
+              addedAt: item.addedAt
+            });
+          }
+        });
+      });
+
+      return activity;
+    }
+
+    function featureProduct(productId) {
+      const user = getCurrentUser();
+      if (!user || user.role !== "seller") return;
+
+      const users = getUsers();
+      const userIdx = users.findIndex(u => u.id === user.id);
+      if (userIdx === -1) return;
+
+      const products = getProducts();
+      const prodIdx = products.findIndex(p => p.id === productId && p.sellerId === user.id);
+      if (prodIdx === -1) return;
+
+      if (isProductFeatured(products[prodIdx])) {
+        showToast("This product is already featured!");
+        return;
+      }
+
+      if ((Number(users[userIdx].wallet) || 0) < FEATURED_FEE) {
+        showToast(`Insufficient wallet balance. You need ${formatNaira(FEATURED_FEE)} to feature a product.`, true);
+        handleWalletClick();
+        return;
+      }
+
+      if (!confirm(`Pay ${formatNaira(FEATURED_FEE)} from your wallet to feature "${products[prodIdx].name}" at the top of Marketify for 7 days?`)) {
+        return;
+      }
+
+      users[userIdx].wallet = Math.round((users[userIdx].wallet - FEATURED_FEE) * 100) / 100;
+      products[prodIdx].featuredUntil = new Date(Date.now() + FEATURED_DURATION_MS).toISOString();
+
+      writeStore(KEYS.USERS, users);
+      writeStore(KEYS.PRODUCTS, products);
+      showToast(`"${products[prodIdx].name}" is now FEATURED for 7 days!`);
+      renderAll();
+    }
+
+    function renderSellerDashboard() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const myProducts = getProducts().filter(p => p.sellerId === user.id);
+      const allOrders = getOrders();
+      const myOrderLines = [];
+      let totalEarnings = 0;
+
+      allOrders.forEach(order => {
+        order.items.forEach(item => {
+          if (item.sellerId === user.id) {
+            const netShare = item.sellerShare != null ? item.sellerShare : Math.round(item.subtotal * 0.95 * 100) / 100;
+            totalEarnings = Math.round((totalEarnings + netShare) * 100) / 100;
+            myOrderLines.push({
+              orderId: order.id,
+              buyerName: order.buyerName,
+              buyerEmail: order.buyerEmail,
+              createdAt: order.createdAt,
+              status: order.status,
+              netShare,
+              ...item
+            });
+          }
+        });
+      });
+
+      const cartActivity = getSellerCartActivity(user.id);
+
+      document.getElementById("sellerStats").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Listed Products</div>
+          <div class="stat-value">${myProducts.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Order Items Sold</div>
+          <div class="stat-value">${myOrderLines.reduce((s, i) => s + i.qty, 0)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Net Earnings (95%)</div>
+          <div class="stat-value">${formatNaira(totalEarnings)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">In Buyer Carts</div>
+          <div class="stat-value">${cartActivity.length}</div>
+        </div>
+      `;
+
+      document.getElementById("inCartsBadge").textContent = cartActivity.length;
+
+      document.querySelectorAll("#sellerTabs .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.sellerTab);
+      });
+
+      const content = document.getElementById("sellerTabContent");
+
+      if (state.sellerTab === "products") {
+        if (myProducts.length === 0) {
+          content.innerHTML = `
+            <div class="empty-state" style="margin:10px auto;">
+              <div class="empty-icon">📦</div>
+              <h2>You haven't listed any products yet</h2>
+              <p>Add your first product with name, price in ₦, uploaded photo, category, description, and stock.</p>
+              <button class="btn btn-primary" onclick="openProductFormModal()">+ Add Your First Product</button>
+            </div>
+          `;
+          return;
+        }
+
+        content.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Feature Boost</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${myProducts.map(p => {
+                  const imgSrc = p.photoBase64 || FALLBACK_IMG;
+                  const featured = isProductFeatured(p);
+                  return `
+                    <tr>
+                      <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                          <img src="${imgSrc}" alt="${escapeHtml(p.name)}" onerror="this.src='${FALLBACK_IMG}'" style="width:46px; height:46px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />
+                          <div>
+                            <div style="font-weight:700;">${escapeHtml(p.name)}</div>
+                            <div style="font-size:12px; color:var(--text-muted); max-width:230px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.description)}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="status-pill">${escapeHtml(p.category)}</span></td>
+                      <td style="font-weight:700; color:var(--primary-dark);">${formatNaira(p.price)}</td>
+                      <td style="font-weight:700; color:${p.stock <= 0 ? "var(--danger)" : "inherit"};">${p.stock}</td>
+                      <td>
+                        ${featured
+                          ? `<span class="featured-pill">⭐ FEATURED (${escapeHtml(getFeaturedTimeLeft(p))})</span>`
+                          : `<button class="btn btn-gold btn-sm" onclick="featureProduct('${p.id}')">⚡ Feature (₦500)</button>`
+                        }
+                      </td>
+                      <td>
+                        <div style="display:flex; gap:6px;">
+                          <button class="btn btn-outline btn-sm" onclick="openProductFormModal('${p.id}')">Edit</button>
+                          <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.sellerTab === "orders") {
+        if (myOrderLines.length === 0) {
+          content.innerHTML = `
+            <div class="empty-state" style="margin:10px auto;">
+              <div class="empty-icon">🧾</div>
+              <h2>No orders received yet</h2>
+              <p>When buyers pay for your products, 95% of each order goes directly to your wallet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        content.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Buyer</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Gross</th>
+                  <th>Your Payout (95%)</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${myOrderLines.map(line => `
+                  <tr>
+                    <td><strong>${escapeHtml(line.orderId)}</strong></td>
+                    <td>
+                      <div style="font-weight:600;">${escapeHtml(line.buyerName)}</div>
+                      <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(line.buyerEmail)}</div>
+                    </td>
+                    <td>${escapeHtml(line.productName)}</td>
+                    <td><strong>${line.qty}</strong></td>
+                    <td>${formatNaira(line.subtotal)}</td>
+                    <td style="font-weight:800; color:var(--primary-dark);">${formatNaira(line.netShare)}</td>
+                    <td style="font-size:12px; color:var(--text-muted);">${formatDate(line.createdAt)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.sellerTab === "carts") {
+        if (cartActivity.length === 0) {
+          content.innerHTML = `
+            <div class="empty-state" style="margin:10px auto;">
+              <div class="empty-icon">👀</div>
+              <h2>No buyers have your products in their cart right now</h2>
+              <p>Whenever a shopper adds one of your products to their cart, you will see who added it here.</p>
+            </div>
+          `;
+          return;
+        }
+
+        content.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Shopper</th>
+                  <th>Product</th>
+                  <th>Qty in Cart</th>
+                  <th>Potential Value</th>
+                  <th>Added At</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${cartActivity.map(act => {
+                  const imgSrc = act.product.photoBase64 || FALLBACK_IMG;
+                  return `
+                    <tr>
+                      <td>
+                        <div style="font-weight:700;">${escapeHtml(act.shopperName)}</div>
+                        <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(act.shopperEmail)}</div>
+                      </td>
+                      <td>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                          <img src="${imgSrc}" alt="${escapeHtml(act.product.name)}" onerror="this.src='${FALLBACK_IMG}'" style="width:38px; height:38px; border-radius:6px; object-fit:cover; border:1px solid var(--border);" />
+                          <span style="font-weight:600;">${escapeHtml(act.product.name)}</span>
+                        </div>
+                      </td>
+                      <td><strong>${act.qty}</strong></td>
+                      <td style="font-weight:700; color:var(--primary-dark);">${formatNaira(act.product.price * act.qty)}</td>
+                      <td style="font-size:12px; color:var(--text-muted);">${act.addedAt ? formatDate(act.addedAt) : "Recently"}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function switchSellerTab(tab) {
+      state.sellerTab = tab;
+      renderSellerDashboard();
+    }
+
+    // ==========================================
+    // ADMIN DASHBOARD (OWNER ONLY: Cush Luxury wears)
+    // ==========================================
+    function renderAdminDashboard() {
+      const user = getCurrentUser();
+      if (!isOwnerAccount(user)) return;
+
+      const users = getUsers();
+      const orders = getOrders();
+      const adminWallet = getAdminWallet();
+
+      const totalSellers = users.filter(u => u.role === "seller").length;
+      const totalBuyers = users.filter(u => u.role === "buyer").length;
+      const totalOrders = orders.length;
+
+      document.getElementById("adminStats").innerHTML = `
+        <div class="stat-card admin-highlight">
+          <div class="stat-label">Total Commission Earned (Admin Wallet)</div>
+          <div class="stat-value">${formatNaira(adminWallet)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value">${totalOrders}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Sellers</div>
+          <div class="stat-value">${totalSellers}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Buyers</div>
+          <div class="stat-value">${totalBuyers}</div>
+        </div>
+      `;
+
+      document.querySelectorAll("#adminTabs .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.adminTab);
+      });
+
+      const content = document.getElementById("adminTabContent");
+
+      if (state.adminTab === "commissions") {
+        if (orders.length === 0) {
+          content.innerHTML = `
+            <div class="empty-state" style="margin:10px auto;">
+              <div class="empty-icon">👑</div>
+              <h2>No platform orders yet</h2>
+              <p>Every time a buyer checks out, 5% commission automatically goes into your Admin Wallet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        content.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Buyer</th>
+                  <th>Order Total</th>
+                  <th>Seller Payout (95%)</th>
+                  <th>Commission (5%)</th>
+                  <th>Reference</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${orders.map(o => {
+                  const comm = o.commission != null ? o.commission : Math.round(o.total * COMMISSION_RATE * 100) / 100;
+                  const sellerTotal = Math.round((o.total - comm) * 100) / 100;
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(o.id)}</strong></td>
+                      <td>
+                        <div style="font-weight:600;">${escapeHtml(o.buyerName)}</div>
+                        <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(o.buyerEmail)}</div>
+                      </td>
+                      <td style="font-weight:700;">${formatNaira(o.total)}</td>
+                      <td>${formatNaira(sellerTotal)}</td>
+                      <td style="font-weight:800; color:var(--primary-dark);">+${formatNaira(comm)}</td>
+                      <td style="font-size:12px; color:var(--text-muted);">${escapeHtml(o.paymentReference || "N/A")}</td>
+                      <td style="font-size:12px; color:var(--text-muted);">${formatDate(o.createdAt)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.adminTab === "users") {
+        if (users.length === 0) {
+          content.innerHTML = `<p style="color:var(--text-muted);">No registered users yet.</p>`;
+          return;
+        }
+
+        content.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Wallet Balance</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${users.map(u => `
+                  <tr>
+                    <td>
+                      <strong>${escapeHtml(u.name)}</strong>
+                      ${isOwnerAccount(u) ? `<span class="featured-pill" style="margin-left:6px;">OWNER</span>` : ""}
+                    </td>
+                    <td>${escapeHtml(u.email)}</td>
+                    <td><span class="status-pill">${escapeHtml(u.role.toUpperCase())}</span></td>
+                    <td style="font-weight:700; color:var(--primary-dark);">${formatNaira(u.wallet)}</td>
+                    <td style="font-size:12px; color:var(--text-muted);">${u.createdAt ? formatDate(u.createdAt) : "N/A"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      renderAdminDashboard();
+    }
+
+    // ==========================================
+    // SELLER PRODUCT CRUD + BASE64 PHOTO UPLOAD
+    // ==========================================
+    function populateCategoryDropdown() {
+      const select = document.getElementById("prodCategory");
+      select.innerHTML = CATEGORIES
+        .filter(c => c.name !== "All")
+        .map(c => `<option value="${c.name}">${c.icon} ${c.name}</option>`)
+        .join("");
+    }
+
+    function compressImageToBase64(file, maxSize = 720, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve(dataUrl);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select a valid image file.", true);
+        return;
+      }
+
+      document.getElementById("photoStatusText").textContent = "Processing photo...";
+      document.getElementById("photoPreviewWrap").style.display = "block";
+
+      try {
+        const base64 = await compressImageToBase64(file);
+        state.pendingPhotoBase64 = base64;
+        document.getElementById("photoPreviewImg").src = base64;
+        document.getElementById("uploadPromptText").textContent = "Tap to change photo";
+        const kb = Math.round((base64.length * 3) / 4 / 1024);
+        document.getElementById("photoStatusText").textContent = `Photo ready (${kb} KB)`;
+      } catch (err) {
+        state.pendingPhotoBase64 = "";
+        document.getElementById("photoPreviewWrap").style.display = "none";
+        showToast("Failed to load selected photo. Please try another image.", true);
+      }
+    }
+
+    function openProductFormModal(productId = null) {
+      const user = getCurrentUser();
+      if (!user || user.role !== "seller") {
+        showToast("Only sellers can add or edit products.", true);
+        return;
+      }
+
+      populateCategoryDropdown();
+      const form = document.getElementById("productForm");
+      form.reset();
+      state.pendingPhotoBase64 = "";
+      document.getElementById("photoPreviewWrap").style.display = "none";
+      document.getElementById("uploadPromptText").textContent = "Tap to choose photo from gallery or camera";
+
+      if (productId) {
+        const prod = getProducts().find(p => p.id === productId && p.sellerId === user.id);
+        if (!prod) return;
+
+        document.getElementById("productFormTitle").textContent = "Edit Product";
+        document.getElementById("saveProductBtn").textContent = "Save Changes";
+        document.getElementById("editProductId").value = prod.id;
+        document.getElementById("prodName").value = prod.name;
+        document.getElementById("prodPrice").value = prod.price;
+        document.getElementById("prodStock").value = prod.stock;
+        document.getElementById("prodCategory").value = prod.category;
+        document.getElementById("prodDesc").value = prod.description;
+
+        if (prod.photoBase64) {
+          state.pendingPhotoBase64 = prod.photoBase64;
+          document.getElementById("photoPreviewImg").src = prod.photoBase64;
+          document.getElementById("photoPreviewWrap").style.display = "block";
+          document.getElementById("uploadPromptText").textContent = "Tap to upload a different photo";
+          document.getElementById("photoStatusText").textContent = "Current product photo loaded";
+        }
+      } else {
+        document.getElementById("productFormTitle").textContent = "Add New Product";
+        document.getElementById("saveProductBtn").textContent = "Publish Product";
+        document.getElementById("editProductId").value = "";
+      }
+
+      openModal("productFormModal");
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role !== "seller") return;
+
+      const editId = document.getElementById("editProductId").value;
+      const name = document.getElementById("prodName").value.trim();
+      const price = Number(document.getElementById("prodPrice").value);
+      const stock = parseInt(document.getElementById("prodStock").value, 10);
+      const category = document.getElementById("prodCategory").value;
+      const description = document.getElementById("prodDesc").value.trim();
+      const photoBase64 = state.pendingPhotoBase64;
+
+      if (!photoBase64) {
+        showToast("Please upload a product photo from your phone or gallery.", true);
+        return;
+      }
+
+      if (!name || price <= 0 || stock < 0 || !category || !description) {
+        showToast("Please fill in all product details accurately.", true);
+        return;
+      }
+
+      const products = getProducts();
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === editId && p.sellerId === user.id);
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name,
+            price,
+            stock,
+            category,
+            photoBase64,
+            description,
+            updatedAt: new Date().toISOString()
+          };
+          if (writeStore(KEYS.PRODUCTS, products)) {
+            showToast("Product updated!");
+            closeModal("productFormModal");
+            renderAll();
+          }
+        }
+      } else {
+        products.unshift({
+          id: uid("prd"),
+          sellerId: user.id,
+          sellerName: user.name,
+          name,
+          price,
+          stock,
+          category,
+          photoBase64,
+          description,
+          featuredUntil: null,
+          createdAt: new Date().toISOString()
+        });
+        if (writeStore(KEYS.PRODUCTS, products)) {
+          showToast("Product published to Marketify!");
+          closeModal("productFormModal");
+          renderAll();
+        }
+      }
+    }
+
+    function deleteProduct(productId) {
+      const user = getCurrentUser();
+      if (!user || user.role !== "seller") return;
+      if (!confirm("Are you sure you want to delete this product?")) return;
+
+      const products = getProducts().filter(p => !(p.id === productId && p.sellerId === user.id));
+      writeStore(KEYS.PRODUCTS, products);
+
+      const carts = getCartsMap();
+      Object.keys(carts).forEach(key => {
+        if (Array.isArray(carts[key])) {
+          carts[key] = carts[key].filter(item => item.productId !== productId);
+        }
+      });
+      writeStore(KEYS.CARTS, carts);
+
+      showToast("Product deleted.");
+      renderAll();
+    }
+
+    // ==========================================
+    // BOOTSTRAP APP
+    // ==========================================
+    initPasswordToggles();
+    initPWA();
+    renderAll();
+  </script>
+</body>
+</html>
