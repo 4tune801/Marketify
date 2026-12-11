@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#00a859" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Marketify" />
-  <meta name="description" content="Marketify — Buy & Sell Anything. Phones, Fashion, Electronics, Food, Cars, Services & more." />
-  <title>Marketify — Online Marketplace</title>
+  <meta name="apple-mobile-web-app-title" content="All Sell" />
+  <meta name="description" content="All Sell — Buy & Sell Anything. Phones, Fashion, Electronics, Food, Cars, Services & more." />
+  <title>All Sell — Online Marketplace</title>
   <script src="https://js.paystack.co/v1/inline.js"></script>
   <style>
     :root {
@@ -94,7 +94,8 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 16px;
+      letter-spacing: -0.5px;
       box-shadow: 0 3px 10px rgba(0, 168, 89, 0.28);
     }
 
@@ -1255,8 +1256,8 @@
   <header class="navbar">
     <div class="nav-container">
       <div class="brand" onclick="navigate('home')">
-        <div class="brand-logo">M</div>
-        <span class="brand-name">Marketify</span>
+        <div class="brand-logo">AS</div>
+        <span class="brand-name">All Sell</span>
       </div>
 
       <form class="nav-search" onsubmit="handleSearch(event)">
@@ -1279,7 +1280,7 @@
     <section id="view-home">
       <div class="hero">
         <div>
-          <h1>Buy &amp; Sell Anything on Marketify</h1>
+          <h1>Buy &amp; Sell Anything on All Sell</h1>
           <p>Phones, Fashion, Electronics, Food, Cars, Services and more — a fast, modern Nigerian marketplace built for real buyers and sellers.</p>
         </div>
         <div class="hero-actions">
@@ -1361,7 +1362,7 @@
   </main>
 
   <footer>
-    <strong>Marketify</strong> &mdash; Fresh Nigerian Marketplace &bull; Saved locally in your browser &bull;
+    <strong>All Sell</strong> &mdash; Fresh Nigerian Marketplace &bull; Saved locally in your browser &bull;
     <a href="#" onclick="event.preventDefault(); handleInstallClick();" style="color:var(--primary-dark); font-weight:700; text-decoration:none;">Add to Home Screen</a>
   </footer>
 
@@ -1369,7 +1370,7 @@
   <div class="modal-backdrop" id="authModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title" id="authModalTitle">Welcome to Marketify</h3>
+        <h3 class="modal-title" id="authModalTitle">Welcome to All Sell</h3>
         <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
       </div>
 
@@ -1535,7 +1536,7 @@
   <div class="modal-backdrop" id="installModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title">Install Marketify App</h3>
+        <h3 class="modal-title">Install All Sell App</h3>
         <button class="modal-close" onclick="closeModal('installModal')">&times;</button>
       </div>
       <div id="installModalBody"></div>
@@ -1622,10 +1623,10 @@
       ctx.fill();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = `900 ${Math.round(size * 0.56)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.font = `900 ${Math.round(size * 0.42)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("M", size / 2, size / 2 + size * 0.03);
+      ctx.fillText("AS", size / 2, size / 2 + size * 0.03);
 
       return canvas.toDataURL("image/png");
     }
@@ -1647,9 +1648,9 @@
         document.head.appendChild(appleIcon);
 
         const manifest = {
-          name: "Marketify",
-          short_name: "Marketify",
-          description: "Marketify online store — Buy & sell anything.",
+          name: "All Sell",
+          short_name: "All Sell",
+          description: "All Sell online store — Buy & sell anything.",
           start_url: window.location.href,
           display: "standalone",
           background_color: "#ffffff",
@@ -1667,7 +1668,7 @@
         manifestLink.href = manifestUrl;
         document.head.appendChild(manifestLink);
 
-        const CACHE_NAME = "marketify-pwa-v1";
+        const CACHE_NAME = "allsell-pwa-v1";
         if ("caches" in window && window.location.protocol.startsWith("http")) {
           caches.open(CACHE_NAME).then(cache => {
             cache.add(window.location.href).catch(() => {});
@@ -1676,7 +1677,7 @@
 
         if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE_NAME = 'marketify-pwa-v1';
+            const CACHE_NAME = 'allsell-pwa-v1';
             self.addEventListener('install', (e) => {
               e.waitUntil(
                 caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
@@ -1723,7 +1724,7 @@
 
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
-      showToast("Marketify installed to your home screen!");
+      showToast("All Sell installed to your home screen!");
       renderNavbar();
     });
 
@@ -1738,7 +1739,7 @@
 
     async function handleInstallClick() {
       if (isStandaloneMode()) {
-        showToast("Marketify is already installed on your device!");
+        showToast("All Sell is already installed on your device!");
         return;
       }
 
@@ -1746,7 +1747,7 @@
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === "accepted") {
-          showToast("Installing Marketify...");
+          showToast("Installing All Sell...");
         }
         deferredInstallPrompt = null;
         renderNavbar();
@@ -1757,7 +1758,7 @@
       if (isIosDevice()) {
         body.innerHTML = `
           <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
-            Install <strong>Marketify</strong> on your iPhone or iPad for instant home screen access:
+            Install <strong>All Sell</strong> on your iPhone or iPad for instant home screen access:
           </p>
           <div class="install-steps">
             <div class="install-step">
@@ -1770,7 +1771,7 @@
             </div>
             <div class="install-step">
               <div class="step-num">3</div>
-              <div>Tap <strong>Add</strong> at the top right to save Marketify.</div>
+              <div>Tap <strong>Add</strong> at the top right to save All Sell.</div>
             </div>
           </div>
           <button class="btn btn-primary" style="width:100%;" onclick="closeModal('installModal')">Got It</button>
@@ -1778,7 +1779,7 @@
       } else {
         body.innerHTML = `
           <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">
-            Add <strong>Marketify</strong> to your home screen for a fast, app-like experience:
+            Add <strong>All Sell</strong> to your home screen for a fast, app-like experience:
           </p>
           <div class="install-steps">
             <div class="install-step">
@@ -1791,7 +1792,7 @@
             </div>
           </div>
           <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
-            Note: Automatic one-tap install prompts work when Marketify is opened over HTTPS or localhost in Chrome/Edge on Android.
+            Note: Automatic one-tap install prompts work when All Sell is opened over HTTPS or localhost in Chrome/Edge on Android.
           </p>
           <button class="btn btn-primary" style="width:100%;" onclick="closeModal('installModal')">Close</button>
         `;
@@ -1819,19 +1820,19 @@
     ];
 
     const KEYS = {
-      USERS: "marketify_users",
-      CURRENT_USER: "marketify_current_user",
-      PRODUCTS: "marketify_products",
-      CARTS: "marketify_carts",
-      ORDERS: "marketify_orders",
-      ADMIN_WALLET: "marketify_admin_wallet"
+      USERS: "allsell_users",
+      CURRENT_USER: "allsell_current_user",
+      PRODUCTS: "allsell_products",
+      CARTS: "allsell_carts",
+      ORDERS: "allsell_orders",
+      ADMIN_WALLET: "allsell_admin_wallet"
     };
 
     const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
         <rect width="400" height="300" fill="#f1f5f9"/>
         <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="18" font-weight="bold">No Photo</text>
-        <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13">Marketify</text>
+        <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13">All Sell</text>
       </svg>`
     );
 
@@ -2215,7 +2216,7 @@
       document.getElementById("tabSignupBtn").classList.toggle("active", !isLogin);
       document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
       document.getElementById("signupForm").classList.toggle("hidden", isLogin);
-      document.getElementById("authModalTitle").textContent = isLogin ? "Login to Marketify" : "Create Your Account";
+      document.getElementById("authModalTitle").textContent = isLogin ? "Login to All Sell" : "Create Your Account";
       resetPasswordFields();
     }
 
@@ -2395,7 +2396,7 @@
           <div class="empty-state">
             <div class="empty-icon">🛍️</div>
             <h2>No products yet, be the first seller to add a product</h2>
-            <p>Marketify starts fresh with real sellers and real products. Create a Seller account to upload your first item.</p>
+            <p>All Sell starts fresh with real sellers and real products. Create a Seller account to upload your first item.</p>
             ${actionBtn}
           </div>
         `;
@@ -2793,7 +2794,7 @@
         return;
       }
 
-      const reference = "MKT_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const reference = "ASL_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8).toUpperCase();
       const amountInKobo = Math.round(total * 100);
 
       try {
@@ -2941,7 +2942,7 @@
         return;
       }
 
-      if (!confirm(`Pay ${formatNaira(FEATURED_FEE)} from your wallet to feature "${products[prodIdx].name}" at the top of Marketify for 7 days?`)) {
+      if (!confirm(`Pay ${formatNaira(FEATURED_FEE)} from your wallet to feature "${products[prodIdx].name}" at the top of All Sell for 7 days?`)) {
         return;
       }
 
@@ -3480,7 +3481,7 @@
           createdAt: new Date().toISOString()
         });
         if (writeStore(KEYS.PRODUCTS, products)) {
-          showToast("Product published to Marketify!");
+          showToast("Product published to All Sell!");
           closeModal("productFormModal");
           renderAll();
         }
